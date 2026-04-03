@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Geography for Form One | Introduction to Our World</title>
+    <!-- Google Fonts for clean, student-friendly typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef5f0 0%, #d9e6db 100%);
+            font-family: 'Inter', sans-serif;
+            color: #1e2f2c;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* main container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        /* header area with earth illustration vibe */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            background: rgba(255,255,240,0.6);
+            backdrop-filter: blur(4px);
+            border-radius: 3rem;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 20px 30px -15px rgba(0,0,0,0.1);
+            border: 1px solid rgba(100,120,100,0.3);
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #1f6e43, #2b8c5e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .hero .tagline {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #2c5a45;
+            background: #e9f3e7;
+            display: inline-block;
+            padding: 0.4rem 1.5rem;
+            border-radius: 40px;
+            margin-top: 0.5rem;
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin: 1rem auto 0;
+            font-size: 1.1rem;
+            color: #2d3e36;
+        }
+
+        /* intro card with definition */
+        .intro-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease;
+            border-left: 8px solid #3a9b6e;
+        }
+
+        .intro-card h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #1e5a3e;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .intro-card h2 i {
+            font-size: 2rem;
+            color: #3a9b6e;
+        }
+
+        .intro-card p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #2c3e32;
+        }
+
+        .geo-quote {
+            background: #eef4ea;
+            padding: 1rem 1.5rem;
+            border-radius: 1.5rem;
+            font-style: italic;
+            margin-top: 1rem;
+            border-left: 4px solid #3a9b6e;
+            font-weight: 500;
+        }
+
+        /* subject pillars grid */
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 3rem 0;
+        }
+
+        .pillar-card {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 1.6rem;
+            text-align: center;
+            transition: all 0.25s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(70, 130, 100, 0.2);
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -8px rgba(30, 90, 60, 0.2);
+            border-color: #9bc4a8;
+        }
+
+        .pillar-icon {
+            font-size: 2.8rem;
+            background: #deefe4;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            color: #2c7a54;
+        }
+
+        .pillar-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: #1f543e;
+        }
+
+        .pillar-card p {
+            color: #3c5549;
+            font-size: 0.95rem;
+        }
+
+        /* Tabs section for main topics (Form One syllabus) */
+        .topics-section {
+            background: #fefef7;
+            border-radius: 2rem;
+            padding: 1rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            margin: 2rem 0;
+        }
+
+        .tab-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            border-bottom: 2px solid #d0e0d4;
+            padding: 0 1rem;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            color: #547a66;
+            cursor: pointer;
+            transition: 0.2s;
+            border-radius: 2rem 2rem 0 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn i {
+            font-size: 1.1rem;
+        }
+
+        .tab-btn:hover {
+            background: #e2f0e6;
+            color: #216b48;
+        }
+
+        .tab-btn.active {
+            color: #1f6e43;
+            background: #ffffff;
+            border-bottom: 3px solid #2b8c5e;
+        }
+
+        .tab-content {
+            padding: 2rem 1.5rem;
+            background: white;
+            border-radius: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-pane.active-pane {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .topic-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .topic-list li {
+            margin-bottom: 1rem;
+            padding-left: 1.8rem;
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .topic-list li i {
+            position: absolute;
+            left: 0;
+            top: 0.2rem;
+            color: #3a9b6e;
+        }
+
+        .fact-badge {
+            background: #eaf9f0;
+            border-radius: 1rem;
+            padding: 0.8rem 1rem;
+            margin-top: 1rem;
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* key terms section (interactive glossary) */
+        .glossary {
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            padding: 1.8rem;
+            margin: 2rem 0;
+            border: 1px solid #bdd9cb;
+        }
+
+        .glossary h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1f543e;
+        }
+
+        .glossary-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .term {
+            background: #eef3ec;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            border: 1px solid #c2dbc8;
+        }
+
+        .term:hover {
+            background: #cfe5d6;
+            transform: scale(1.02);
+        }
+
+        .term-definition {
+            margin-top: 1.2rem;
+            background: #f9fef6;
+            padding: 1rem 1.5rem;
+            border-radius: 1.5rem;
+            border-left: 5px solid #3a9b6e;
+            font-size: 1rem;
+            color: #264e3c;
+        }
+
+        /* footer / fun fact */
+        .footer-note {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #cbdccc;
+            font-size: 0.85rem;
+            color: #547a66;
+        }
+
+        /* responsiveness */
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 2rem; }
+            .tab-btn { padding: 0.7rem 1rem; font-size: 0.85rem; }
+            .container { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1><i class="fas fa-globe-africa"></i> Geography for Form One</h1>
+        <div class="tagline">Discover the Earth · Understand our world</div>
+        <p>Your exciting journey into Geography begins here! Learn about landscapes, people, climate, and how our planet works — designed especially for Form One students.</p>
+    </div>
+
+    <!-- What is Geography? -->
+    <div class="intro-card">
+        <h2><i class="fas fa-map"></i> What is Geography?</h2>
+        <p>Geography is the study of the Earth's physical features, its atmosphere, and how human beings interact with their environment. It helps us answer questions like: <strong>Why do some places have mountains?</strong> <strong>Why do people settle near rivers?</strong> <strong>How does weather affect our lives?</strong></p>
+        <div class="geo-quote">
+            <i class="fas fa-quote-left"></i> "Geography is the subject that holds the key to our future — it connects nature, society, and places."
+        </div>
+    </div>
+
+    <!-- Main branches (Pillars) -->
+    <div class="pillars">
+        <div class="pillar-card">
+            <div class="pillar-icon"><i class="fas fa-mountain"></i></div>
+            <h3>Physical Geography</h3>
+            <p>Study of natural features: mountains, rivers, oceans, climate, soils, and vegetation. Understand how natural processes shape the Earth.</p>
+        </div>
+        <div class="pillar-card">
+            <div class="pillar-icon"><i class="fas fa-city"></i></div>
+            <h3>Human Geography</h3>
+            <p>Explore population, settlements, culture, economic activities, and how people interact with and change their environment.</p>
+        </div>
+        <div class="pillar-card">
+            <div class="pillar-icon"><i class="fas fa-chalkboard-user"></i></div>
+            <h3>Practical Geography</h3>
+            <p>Learn map reading, field sketching, photograph interpretation, and data collection — skills of a real geographer!</p>
+        </div>
+    </div>
+
+    <!-- Tabbed Content: Form One Main Topics (based on typical syllabus) -->
+    <div class="topics-section">
+        <div class="tab-header" id="tabHeader">
+            <button class="tab-btn active" data-tab="tab1"><i class="fas fa-compass"></i> The Earth & Solar System</button>
+            <button class="tab-btn" data-tab="tab2"><i class="fas fa-water"></i> Major Landforms</button>
+            <button class="tab-btn" data-tab="tab3"><i class="fas fa-chart-line"></i> Weather & Climate</button>
+            <button class="tab-btn" data-tab="tab4"><i class="fas fa-map-location-dot"></i> Map Reading Basics</button>
+        </div>
+        <div class="tab-content">
+            <!-- Pane 1: Earth & Solar System -->
+            <div class="tab-pane active-pane" id="tab1">
+                <h3 style="color: #2b6e4a; margin-bottom: 1rem;"><i class="fas fa-sun"></i> Our Planet in Space</h3>
+                <ul class="topic-list">
+                    <li><i class="fas fa-check-circle"></i> The Earth is the third planet from the Sun — the only known life-supporting world.</li>
+                    <li><i class="fas fa-check-circle"></i> Shape of the Earth: Geoid (slightly flattened at poles, bulging at equator).</li>
+                    <li><i class="fas fa-check-circle"></i> Rotation (day & night) and Revolution (seasons).</li>
+                    <li><i class="fas fa-check-circle"></i> The solar system: planets, moon, and the Sun as the center.</li>
+                    <li><i class="fas fa-check-circle"></i> Latitudes and longitudes: imaginary lines that help locate places.</li>
+                </ul>
+                <div class="fact-badge"><i class="fas fa-lightbulb"></i> Did you know? The Earth's circumference is about 40,075 km around the equator!</div>
+            </div>
+            <!-- Pane 2: Major Landforms -->
+            <div class="tab-pane" id="tab2">
+                <h3 style="color: #2b6e4a; margin-bottom: 1rem;"><i class="fas fa-hill-rockslide"></i> Sculpting the Surface</h3>
+                <ul class="topic-list">
+                    <li><i class="fas fa-mountain"></i> <strong>Mountains:</strong> high, steep landforms (e.g., Himalayas, Kilimanjaro).</li>
+                    <li><i class="fas fa-water"></i> <strong>Plains:</strong> flat, fertile lands ideal for farming and settlements.</li>
+                    <li><i class="fas fa-charging-station"></i> <strong>Plateaus:</strong> elevated flat lands (tablelands).</li>
+                    <li><i class="fas fa-river"></i> <strong>Valleys & river basins:</strong> low areas between hills, often with rivers.</li>
+                    <li><i class="fas fa-umbrella-beach"></i> <strong>Coasts & deserts:</strong> diverse landscapes shaped by wind and waves.</li>
+                </ul>
+                <div class="fact-badge"><i class="fas fa-earth-asia"></i> Mount Everest is the highest peak on Earth (8,848 m above sea level).</div>
+            </div>
+            <!-- Pane 3: Weather & Climate -->
+            <div class="tab-pane" id="tab3">
+                <h3 style="color: #2b6e4a; margin-bottom: 1rem;"><i class="fas fa-cloud-sun-rain"></i> Daily & Long-term Atmosphere</h3>
+                <ul class="topic-list">
+                    <li><i class="fas fa-temperature-low"></i> <strong>Weather:</strong> day-to-day atmospheric conditions (temperature, rain, wind).</li>
+                    <li><i class="fas fa-calendar-week"></i> <strong>Climate:</strong> average weather patterns over a long period (30+ years).</li>
+                    <li><i class="fas fa-cloud-rain"></i> Elements: rainfall, humidity, sunshine, air pressure, clouds.</li>
+                    <li><i class="fas fa-globe"></i> Factors affecting climate: latitude, altitude, distance from sea, winds.</li>
+                    <li><i class="fas fa-tree"></i> Importance of climate for agriculture, daily life, and ecosystems.</li>
+                </ul>
+                <div class="fact-badge"><i class="fas fa-umbrella"></i> Tropical regions are generally warm all year, while polar regions are cold!</div>
+            </div>
+            <!-- Pane 4: Map Reading Basics -->
+            <div class="tab-pane" id="tab4">
+                <h3 style="color: #2b6e4a; margin-bottom: 1rem;"><i class="fas fa-map"></i> The Language of Maps</h3>
+                <ul class="topic-list">
+                    <li><i class="fas fa-arrows-up-down"></i> <strong>Compass direction:</strong> North, South, East, West.</li>
+                    <li><i class="fas fa-chart-simple"></i> <strong>Map scales:</strong> shows the relationship between distance on map and ground distance.</li>
+                    <li><i class="fas fa-symbols"></i> <strong>Map symbols & key (legend):</strong> represent roads, rivers, schools, forests.</li>
+                    <li><i class="fas fa-crosshairs"></i> Grid references (4-figure, 6-figure) to locate places.</li>
+                    <li><i class="fas fa-draw-polygon"></i> Contour lines: show height and shape of the land.</li>
+                </ul>
+                <div class="fact-badge"><i class="fas fa-map-marked-alt"></i> Good map reading skills help you navigate and understand any region on Earth!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive glossary: Key Geography Terms (click to reveal definition) -->
+    <div class="glossary">
+        <h3><i class="fas fa-graduation-cap"></i> 📖 Key Geography Terms (Form One)</h3>
+        <div class="glossary-grid" id="glossaryTerms">
+            <span class="term" data-def="The study of the physical features of the earth's surface and atmosphere, and of human activity.">Geography</span>
+            <span class="term" data-def="Imaginary horizontal lines that run east-west around the Earth, measuring distance north or south of the Equator.">Latitude</span>
+            <span class="term" data-def="Imaginary vertical lines from North Pole to South Pole; measure distance east or west of the Prime Meridian.">Longitude</span>
+            <span class="term" data-def="A large natural stream of water flowing in a channel to the sea, a lake, or another river.">River</span>
+            <span class="term" data-def="A period of the year characterized by particular weather patterns (e.g., dry season, wet season).">Season</span>
+            <span class="term" data-def="The surroundings or conditions in which a person, animal, or plant lives or operates.">Environment</span>
+            <span class="term" data-def="A diagram or drawing that shows an area from above, using symbols and scale.">Map</span>
+        </div>
+        <div id="definitionDisplay" class="term-definition">
+            💡 Click any term above to see its definition.
+        </div>
+    </div>
+
+    <!-- Why Geography Matters (motivation) -->
+    <div class="intro-card" style="background: #fef9e8;">
+        <h2><i class="fas fa-heart"></i> Why Study Geography in Form One?</h2>
+        <p>Geography is not just about memorizing places — it's about understanding the connections between people, nature, and resources. As a Form One student, learning geography will help you:</p>
+        <ul style="margin-top: 0.8rem; list-style-type: none; padding-left: 0;">
+            <li><i class="fas fa-tree" style="color: #3a9b6e; margin-right: 10px;"></i> Appreciate the beauty of the natural environment.</li>
+            <li><i class="fas fa-globe" style="color: #3a9b6e; margin-right: 10px;"></i> Become a responsible global citizen aware of climate change and conservation.</li>
+            <li><i class="fas fa-binoculars" style="color: #3a9b6e; margin-right: 10px;"></i> Improve map reading and research skills.</li>
+            <li><i class="fas fa-users" style="color: #3a9b6e; margin-right: 10px;"></i> Understand why people live where they do, and how different cultures adapt.</li>
+        </ul>
+        <div class="geo-quote" style="background: #e7f0dd;">
+            🌍 "Geography prepares you for the real world — from planning cities to protecting forests."
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <i class="fas fa-book-open"></i> Welcome to Form One Geography · Explore · Question · Discover <br>
+        © 2025 | Interactive learning for young explorers
+    </div>
+</div>
+
+<script>
+    // ======================= TABBED INTERFACE =======================
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panes = document.querySelectorAll('.tab-pane');
+
+    function activateTab(tabId) {
+        // Hide all panes
+        panes.forEach(pane => pane.classList.remove('active-pane'));
+        // Show selected pane
+        const activePane = document.getElementById(tabId);
+        if (activePane) activePane.classList.add('active-pane');
+        // Update active button style
+        tabBtns.forEach(btn => {
+            const btnTab = btn.getAttribute('data-tab');
+            if (btnTab === tabId) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+    }
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.getAttribute('data-tab');
+            if (tabId) activateTab(tabId);
+        });
+    });
+
+    // ======================= GLOSSARY INTERACTIVE =======================
+    const terms = document.querySelectorAll('.term');
+    const definitionDiv = document.getElementById('definitionDisplay');
+
+    terms.forEach(term => {
+        term.addEventListener('click', () => {
+            const defText = term.getAttribute('data-def');
+            const termName = term.innerText;
+            if (defText) {
+                definitionDiv.innerHTML = `<strong>📌 ${termName}:</strong> ${defText}`;
+                // smooth scroll optional, but keep friendly
+            } else {
+                definitionDiv.innerHTML = `ℹ️ More information about "${termName}" will be shared in class!`;
+            }
+        });
+    });
+
+    // optional: set a default glossary definition on load
+    if(definitionDiv) {
+        definitionDiv.innerHTML = '💡 Click any term above to see its definition.';
+    }
+
+    // minor extra: initial ensure that tab1 active if something strange
+    // set first tab active just in case
+    if (!document.querySelector('.tab-pane.active-pane')) {
+        activateTab('tab1');
+    }
+</script>
+</body>
+</html>
